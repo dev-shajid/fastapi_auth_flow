@@ -14,11 +14,9 @@ from __future__ import annotations
 from urllib.parse import urlencode
 
 import httpx
-from fastapi import Request
-from fastapi.responses import RedirectResponse, Response
-
 from ..core.base_strategy import BaseStrategy
 from ..core.errors import AuthError
+from ..core.http import RedirectResponse, Request, Response
 from ..core.result import AuthResult, AuthUser
 
 GOOGLE_AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth"

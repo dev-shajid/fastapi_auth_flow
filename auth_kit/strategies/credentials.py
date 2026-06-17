@@ -22,11 +22,9 @@ from __future__ import annotations
 from typing import Any, Awaitable, Callable
 
 import bcrypt
-from fastapi import Request
-from fastapi.responses import JSONResponse, Response
-
 from ..core.base_strategy import BaseStrategy
 from ..core.errors import AuthError
+from ..core.http import JSONResponse, Request, Response
 from ..core.result import AuthResult, AuthUser
 
 VerifyFn = Callable[[str, str, Request], Awaitable[dict[str, Any] | None]]

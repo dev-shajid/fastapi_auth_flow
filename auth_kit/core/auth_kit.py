@@ -30,11 +30,9 @@ from __future__ import annotations
 
 from typing import Awaitable, Callable
 
-from fastapi import Request
-from fastapi.responses import JSONResponse, Response
-
 from .base_strategy import BaseStrategy
 from .errors import AuthError
+from .http import JSONResponse, Request, Response
 from .result import AuthResult
 
 OnAuthenticate = Callable[[AuthResult, Request], Awaitable[Response]]

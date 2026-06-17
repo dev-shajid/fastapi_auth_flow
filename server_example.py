@@ -17,7 +17,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, RedirectResponse, Response
 from pydantic import BaseModel
 
-from . import AuthKit, AuthError, AuthResult, CredentialsStrategy, GoogleStrategy
+from auth_kit import AuthError, AuthResult, CredentialsStrategy, GoogleStrategy
+from auth_kit.fastapi import FastAPIAuthKit
 
 REQUIRED_ENV = ["GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "JWT_SECRET"]
 missing = [k for k in REQUIRED_ENV if not os.environ.get(k)]
@@ -116,7 +117,7 @@ async def on_error(err: AuthError, request: Request) -> Response:
     return JSONResponse(status_code=err.status, content={"error": err.message, "code": err.code})
 
 
-auth_kit = AuthKit(
+auth_kit = FastAPIAuthKit(
     strategies={"google": google, "credentials": credentials},
     on_authenticate=on_authenticate,
     on_error=on_error,

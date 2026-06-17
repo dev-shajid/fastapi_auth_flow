@@ -10,9 +10,7 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from typing import ClassVar
 
-from fastapi import Request
-from fastapi.responses import Response
-
+from .http import Request, Response
 from .result import AuthResult
 
 
