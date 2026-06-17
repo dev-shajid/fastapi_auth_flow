@@ -17,7 +17,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, RedirectResponse, Response
 from pydantic import BaseModel
 
-from . import AuthKit, AuthError, AuthResult, CredentialsStrategy, GoogleStrategy
+from .auth_pipeline import AuthKit, AuthError, AuthResult, CredentialsStrategy, GoogleStrategy
 
 REQUIRED_ENV = ["GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "JWT_SECRET"]
 missing = [k for k in REQUIRED_ENV if not os.environ.get(k)]

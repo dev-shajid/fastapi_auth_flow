@@ -1,4 +1,4 @@
-# auth-kit (Python / FastAPI)
+# auth-pipeline (Python / FastAPI)
 
 A unified, strategy-based auth system for FastAPI. Google OAuth, credentials,
 or anything else — every strategy resolves to the **same result shape**,
@@ -18,12 +18,12 @@ pip install -e .
 Authenticating with Google and authenticating with email/password are
 fundamentally different processes — but what your server does *after*
 either succeeds is usually identical: look up or create a user, issue a
-session, redirect or respond. auth-kit splits this into two layers:
+session, redirect or respond. auth-pipeline splits this into two layers:
 
 | Layer | Responsibility | Where it lives |
 |---|---|---|
-| **Strategy** | Talk to the provider, return a normalized user | `auth_kit/strategies/*.py` |
-| **AuthKit** | Wire strategies to routes, call your hook | `auth_kit/core/auth_kit.py` |
+| **Strategy** | Talk to the provider, return a normalized user | `auth_pipeline/strategies/*.py` |
+| **AuthKit** | Wire strategies to routes, call your hook | `auth_pipeline/core/auth_kit.py` |
 | **Your hook** | Decide what "logged in" means for your app | your code |
 
 Every strategy resolves to exactly this (`AuthResult`):
@@ -47,7 +47,7 @@ strategy ran. Add a GitHub strategy next month — your hook doesn't change.
 import jwt
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, RedirectResponse, Response
-from auth_kit import AuthKit, AuthResult, GoogleStrategy, CredentialsStrategy
+from auth_pipeline import AuthKit, AuthResult, GoogleStrategy, CredentialsStrategy
 
 app = FastAPI()
 
@@ -153,7 +153,7 @@ route using `CredentialsStrategy.hash_password()` for consistency.
 Implement two async methods on a `BaseStrategy` subclass:
 
 ```python
-from auth_kit import BaseStrategy, AuthError, AuthResult, AuthUser
+from auth_pipeline import BaseStrategy, AuthError, AuthResult, AuthUser
 from fastapi import Request
 from fastapi.responses import RedirectResponse, Response
 
@@ -238,7 +238,7 @@ err.cause     # original exception, if any (useful for logging)
 ## File structure
 
 ```
-auth_kit/
+auth_pipeline/
 ├── core/
 │   ├── auth_kit.py        ← orchestrator: initiate(), complete(), use()
 │   ├── base_strategy.py   ← ABC every strategy implements

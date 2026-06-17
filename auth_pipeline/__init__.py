@@ -1,7 +1,7 @@
 """
-auth_kit — a unified, strategy-based auth system for FastAPI.
+auth_pipeline — a unified, strategy-based auth system for FastAPI.
 
-    from auth_kit import AuthKit, GoogleStrategy, CredentialsStrategy, AuthError
+    from auth_pipeline import AuthKit, GoogleStrategy, CredentialsStrategy, AuthError
 
 See README.md for the full architecture and usage guide.
 """
